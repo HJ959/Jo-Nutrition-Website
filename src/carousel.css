@@ -1,0 +1,66 @@
+.carousel {
+    width: min(90%, 640px);
+    margin: 0 auto;
+}
+
+.carouselTrack {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 8px;
+}
+
+.carouselTrack:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.carouselTrack img {
+    flex: 0 0 85%;
+    width: 85%;
+    height: auto;
+    aspect-ratio: 640 / 427;
+    object-fit: cover;
+    scroll-snap-align: center;
+    border-radius: 8px;
+}
+
+/* Reserve the row so showing the buttons later does not shift the page */
+.carouselControls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 8px;
+    visibility: hidden;
+}
+
+.carousel.isReady .carouselControls {
+    visibility: visible;
+}
+
+.carouselBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.carouselBtn:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 2px;
+}
+
+.carouselBtn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+}

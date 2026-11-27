@@ -5,10 +5,15 @@ import './main.css'
 // specific css for home page
 import './nutritional-therapy.css'
 // import some useful UX scripts
+import './carousel.css'
 import { init } from './scripts';
+import { initCarousels } from './carousel';
 
 // Ensure the DOM is fully loaded before running the script
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', function () {
+    init();
+    initCarousels();
+});
 
 if (module.hot) {
     module.hot.accept();
