@@ -202,10 +202,6 @@ ul li::before {
     /* Also needed for space (tweak if needed) */
 }
 
-.collapsable {
-    display: block;
-}
-
 .arrow {
     pointer-events: none;
 }
@@ -230,7 +226,6 @@ h3 {
 
     .topnav a {
         float: none;
-        display: none;
         text-align: left;
     }
 
@@ -243,32 +238,6 @@ h3 {
         margin-right: 7%;
         margin-top: 1%;
     }
-
-    #burger.material-symbols-outlined {
-        font-variation-settings:
-            'FILL' 0,
-            'wght' 700,
-            'GRAD' 200,
-            'opsz' 48;
-        float: left;
-        color: var(--black);
-        text-align: center;
-        padding: 14px 16px;
-        text-decoration: none;
-        margin-left: 2%;
-        display: block;
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-family: 'Material Symbols Outlined';
-        font-size: 24px;
-    }
-
-    #burger.material-symbols-outlined:hover {
-        color: var(--navy);
-        translate: 0px 2px;
-        transition: 0.1s;
-    }
 }
 
 /* ========== TABLET ======= */
@@ -280,7 +249,6 @@ h3 {
 
     .topnav a {
         float: none;
-        display: block;
         text-align: left;
     }
 
@@ -292,32 +260,6 @@ h3 {
         margin-left: 15%;
         margin-right: 15%;
         margin-top: 1%;
-    }
-
-    #burger.material-symbols-outlined {
-        font-variation-settings:
-            'FILL' 0,
-            'wght' 700,
-            'GRAD' 200,
-            'opsz' 48;
-        float: left;
-        color: var(--black);
-        text-align: center;
-        padding: 14px 16px;
-        text-decoration: none;
-        margin-left: 2%;
-        display: block;
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-family: 'Material Symbols Outlined';
-        font-size: 24px;
-    }
-
-    #burger.material-symbols-outlined:hover {
-        color: var(--navy);
-        translate: 0px 2px;
-        transition: 0.1s;
     }
 }
 
@@ -338,11 +280,6 @@ h3 {
         margin-right: 25%;
         margin-top: 1%;
     }
-
-    #burger.material-symbols-outlined {
-        display: none;
-    }
-
 }
 
 .imageVenue {
@@ -351,4 +288,59 @@ h3 {
     object-fit: cover;
     object-position: center;
 
+}
+
+/* ========== MENU ======= */
+.burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 14px 16px;
+    margin-left: 2%;
+    background: none;
+    border: none;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.burger:hover {
+    color: var(--navy);
+    translate: 0px 2px;
+    transition: 0.1s;
+}
+
+.navLinks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+/* Burger pattern: everything below the desktop breakpoint */
+@media screen and (max-width: 1367px) {
+    .topnav {
+        z-index: 6; /* above the fixed footer when the menu is open */
+    }
+
+    .navLinks {
+        display: none;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        max-height: calc(100vh - 4rem);
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+    }
+
+    .topnav.open .navLinks {
+        display: flex;
+    }
+}
+
+/* Links pattern: desktop */
+@media screen and (min-width: 1368px) {
+    .burger {
+        display: none;
+    }
 }

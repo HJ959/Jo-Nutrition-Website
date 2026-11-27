@@ -5,17 +5,10 @@ import './main.css'
 // specific css for home page
 import './index.css'
 // import some useful UX scripts
-import { navMenuMover, bigWindowMenuShower } from './scripts';
+import { init } from './scripts';
 
 // Ensure the DOM is fully loaded before running the script
-document.addEventListener('DOMContentLoaded', function () {
-    const burger = document.getElementById('burger');
-    if (burger) {
-        window.navMenuMover = navMenuMover
-        burger.addEventListener('click', navMenuMover);
-    }
-    window.addEventListener('resize', bigWindowMenuShower);    
-});
+document.addEventListener('DOMContentLoaded', init);
 
 
 if (module.hot) {

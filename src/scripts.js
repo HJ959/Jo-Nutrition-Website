@@ -1,22 +1,24 @@
-const navbarItems = document.getElementsByClassName("collapsable");
+const DESKTOP = window.matchMedia('(min-width: 1368px)');
 
-export function navMenuMover() {
-  if (!navbarItems.length) return;
+export function init() {
+  const nav = document.querySelector('.topnav');
+  const burger = document.getElementById('burger');
+  if (!nav || !burger) return;
 
-  const isOpen = navbarItems[0].style.display === "block";
-  for (const item of navbarItems) {
-    item.style.display = isOpen ? "none" : "block";
-  }
-}
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
 
-let _resizeTimer;
-export function bigWindowMenuShower() {
-  clearTimeout(_resizeTimer);
-  _resizeTimer = setTimeout(() => {
-    if (window.innerWidth > 900) {
-      for (const item of navbarItems) {
-        item.style.display = "block";
-      }
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      burger.focus();
     }
-  }, 100);
+  });
+
+  // Crossing the breakpoint (resize or rotate) always starts closed.
+  DESKTOP.addEventListener('change', () => setOpen(false));
 }
