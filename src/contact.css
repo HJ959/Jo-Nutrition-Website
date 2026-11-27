@@ -26,18 +26,19 @@ textarea {
     margin: 8px 0;
     box-sizing: border-box;
     display: block;
-    border: 1px solid var(--purple);
+    border: 1px solid var(--navy);
     border-radius: 8px;
     background: var(--white);
     font-family: inherit;
     font-size: 1em;
-    outline: none;
     transition: border-color 0.15s ease;
 }
 
-input[type=text]:focus,
-input[type=email]:focus,
-textarea:focus {
+input[type=text]:focus-visible,
+input[type=email]:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
     border-color: var(--navy);
 }
 
@@ -47,6 +48,7 @@ button[type=submit] {
     border: none;
     border-radius: 20px;
     padding: 10px 28px;
+    min-height: 44px;
     font-size: 1em;
     font-family: inherit;
     cursor: pointer;
@@ -56,6 +58,19 @@ button[type=submit] {
 button[type=submit]:hover {
     background-color: var(--purple);
     color: var(--black);
+}
+
+.fieldError {
+    display: none;
+    color: rgb(160, 0, 30);
+}
+
+input:user-invalid ~ .fieldError {
+    display: block;
+}
+
+textarea:user-invalid ~ .fieldError {
+    display: block;
 }
 
 form {
@@ -82,4 +97,4 @@ form {
         margin-right: 20%;
         margin-top: 1%;
     }
-}
+}

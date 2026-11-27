@@ -10,5 +10,6 @@ module.exports = [
   { chunk: 'contact',            template: 'contact.html',             script: 'contact.js' },
   { chunk: 'nutritionalTherapy', template: 'nutritional-therapy.html', script: 'nutritional-therapy.js' },
   { chunk: 'podcast',            template: 'podcast.html',             script: 'podcast.js' },
+  { chunk: 'thankYou',           template: 'thank-you.html',           script: 'thank-you.js' },
   { chunk: 'notFound',           template: '404.html',                 script: '404.js' },
 ];

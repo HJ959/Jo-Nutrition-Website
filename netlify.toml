@@ -54,6 +54,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you"
+  status = 301
+  force = true
+
 # Hashed JS and CSS (webpack contenthash) can be cached for a year. HTML keeps Netlify default (max-age=0, must-revalidate).
 [[headers]]
   for = "/*.js"

@@ -63,11 +63,11 @@
             <h1 class="center">Contact</h1>
             <div class="purpleLine"></div>
             <ul class="dropShadow">
-                <li class="center">My email: hello@joannaoates.com</li>
+                <li class="center">My email: <a href="mailto:hello@joannaoates.com">hello@joannaoates.com</a></li>
                 <li class="center">My mobile:
-                    +447812087347</li>
+                    <a href="tel:+447812087347">+447812087347</a></li>
             </ul>
-            <form class="dropShadow slimBorder" name="contact" method="POST" netlify-honeypot="bot-field"
+            <form class="dropShadow slimBorder" name="contact" method="POST" action="/thank-you" netlify-honeypot="bot-field"
                 data-netlify="true">
                 <input type="hidden" name="subject" value="Inquiry from joannaoates.com" />
                 <p class="hidden">
@@ -77,11 +77,15 @@
                 </p>
                 <p>
                     <label for="contact-email">Email:</label>
-                    <input type="email" id="contact-email" name="email" required />
+                    <input type="email" id="contact-email" name="email" autocomplete="email" required
+                        aria-describedby="contact-email-error" />
+                    <span class="fieldError" id="contact-email-error">Enter an email address, for example name@example.com.</span>
                 </p>
                 <p>
                     <label for="contact-message">Message:</label>
-                    <textarea class="messageContact" id="contact-message" name="message"></textarea>
+                    <textarea class="messageContact" id="contact-message" name="message" required
+                        aria-describedby="contact-message-error"></textarea>
+                    <span class="fieldError" id="contact-message-error">Write a message so Joanna knows how to help.</span>
                 </p>
                 <div class="captcha" data-netlify-recaptcha="true"></div>
                 <p>
