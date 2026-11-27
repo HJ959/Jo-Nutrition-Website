@@ -33,7 +33,12 @@
     border-right: 5px solid var(--purple);
     transform: rotate(45deg);
     margin: -10px;
-    animation: animate 2s infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .arrow span {
+        animation: animate 2s 2;
+    }
 }
 
 .arrow span:nth-child(2) {
