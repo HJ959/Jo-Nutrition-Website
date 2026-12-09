@@ -77,3 +77,11 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 - Ran `npm audit fix` (no `--force`). Lockfile only, `package.json` unchanged. 25 vulnerabilities reduced to 7 (1 critical, 2 high, 4 moderate).
 - Remaining: `sharp` (image scripts only), and `qs`, `uuid`, `websocket-driver`, `sockjs`, `webpack-dev-server` (dev server only). Fixes need `--force` (breaking changes), so they were left.
 - `npm run build-prod` exit 0. Total size of `dist/*.js` and `dist/*.css` is 32984 bytes before and after, with identical per-file sizes.
+
+### CSP report-only check (2026-12-09)
+- Production headers on `/`, `/contact`, `/thank-you` (curl): `content-security-policy-report-only`, `referrer-policy: strict-origin-when-cross-origin`, `x-content-type-options: nosniff`, `strict-transport-security: max-age=31536000` (sent by Netlify).
+- Firefox does not report violations of a report-only policy without `report-uri`, so its console proves nothing about the policy. Messages seen there (Spotify `allow` values, Spotify and Google cookie partitioning, Google frames' own `strict-dynamic` warnings, `longtask`) come from the third-party frames, not this policy.
+- Chrome, private window, console: no `[Report Only]` messages, as reported by the site owner. Not recorded per page. Contact form submission and Spotify playback results not reported.
+- CSP decisions: none needed. Policy unchanged. `img-src data:` was not tested as unused, so it stays.
+- Open Sans preload warning on `/podcast` in Firefox is unrelated to CSP and was not investigated.
+- Policy switched to enforcing in the next commit.
