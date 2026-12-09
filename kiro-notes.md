@@ -93,3 +93,9 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 ### Contact page footer (2026-12-09)
 - Reported: at about 1130px width the reCAPTCHA could not be clicked until the page was scrolled. Likely cause (not reproduced, no browser available): the fixed footer (`main.css`, `z-index: 5`) covers the CAPTCHA.
 - Change: removed the footer from `contact.html` (its only link pointed to `/contact`) and set `body.contactPage` bottom padding to 2rem. Needs a check at 1130px on the deploy preview.
+
+### Phase 7 close-out (2026-12-09)
+- Enforcing CSP and security headers are live on production. Contact form submits and Spotify plays under the enforcing policy. The reCAPTCHA `connect-src` errors are gone after the fix.
+- `sharp` upgrade (`npm audit fix --force`) not done. It only affects local image scripts, and the owner chose to ignore it. 7 vulnerabilities remain (1 critical, 2 high, 4 moderate): `sharp`, plus `qs`, `uuid`, `websocket-driver`, `sockjs`, `webpack-dev-server` (dev server only).
+- Not confirmed: that nothing embeds the site in a frame (`frame-ancestors 'none'`).
+- Rollback if needed: revert `78ae3d3`, or rename the header back to `Content-Security-Policy-Report-Only`.
