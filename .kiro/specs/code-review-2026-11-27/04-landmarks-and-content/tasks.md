@@ -99,6 +99,6 @@ Files in scope: the 8 pages plus `404.html` (`index`, `about`, `eating-disorders
   - [x] 9.5 **Screen reader [R1, R2].** With VoiceOver or NVDA on `index` and `podcast`, open the landmarks list. Expected: banner, navigation, main, contentinfo (`index`; no contentinfo on 404). Open the headings list. Expected: in the order from the design.
   - [x] 9.6 If the user finds the skip link hard to see, or the nav bar is covered in an unwanted way at 901 to 1367 px, adjust `top`, `left` or the colours in task 2 and re-check.
 
-- [ ] 10. Hand over [Verification]
+- [x] 10. Hand over [Verification]
   - [x] 10.1 Report two lists. **Checked with grep and build:** R1.1, R1.2, R1.3, R2.1, R2.2, R3.1 to R3.5 (markup and wording), and the contrast ratio. **Needs a browser, not verified here:** R1.4 (visible focus), R1.5 (focus moves), R1.6 (no layout change), R2.3 (heading style), the widget check, the Tab walkthrough and the screen reader check.
-  - [ ] 10.2 Ask the user before merging branch `phase-4-landmarks-and-content` to `main` and pushing **(ask first)**. Pushing publishes the site.
+  - [x] 10.2 Ask the user before merging branch `phase-4-landmarks-and-content` to `main` and pushing **(ask first)**. Pushing publishes the site.

@@ -38,6 +38,7 @@ These changes touch JavaScript, forms and layout. Each needs real browser and de
 8. THE SYSTEM SHALL keep the honeypot and `data-netlify-recaptcha`.
 9. WHEN a deploy preview is available, THE SYSTEM SHALL submit a test message and confirm it arrives in Netlify Forms. Without a deploy preview, the form flow is recorded as "not tested end to end".
 10. THE SYSTEM SHALL NOT use a custom JS submit handler unless Netlify Forms plus the thank-you page cannot meet R2.7. Any JS addition is explained first.
+11. THE SYSTEM SHALL give input and textarea borders at rest at least 3:1 contrast against the background (WCAG 1.4.11).
 
 ### R3: User-controlled venue carousel and reduced motion [Review #12]
 **User story:** As a visitor, I want to look through the venue photos at my own pace, and not see motion I didn't ask for.
