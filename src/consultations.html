@@ -30,6 +30,19 @@
                 "@type": "LocalBusiness",
                 "name": "Joanna Oates consulting"
             },
+            "availableChannel": {
+                "@type": "ServiceChannel",
+                "serviceLocation": {
+                    "@type": "Place",
+                    "name": "The Greenhouse Therapy Rooms",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "155A Chiswick High Road",
+                        "addressLocality": "London",
+                        "postalCode": "W4 2DT"
+                    }
+                }
+            },
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "London",
@@ -171,18 +184,25 @@
             </ul>
             <div class="purpleLine"></div>
 
+            <!-- Location section: keep identical to the same section in the other page (consultations / nutritional-therapy). -->
             <div class="center">
                 <h2>Location</h2>
                 <p>Consultations are conducted;</p>
-                <p>Face to face at <a href="https://maps.app.goo.gl/kFsZpgAxcWLWtpzs5" target="_blank" rel="noopener noreferrer">The Greenhouse
-                        155A Chiswick High Road
-                        W42DT</a></p>
-                <p>Or Online via Zoom </p>
+                <p>Face to face at <a href="https://thegreenhouserooms.com/our-chiswick-therapy-rooms/" target="_blank" rel="noopener noreferrer">The Greenhouse Therapy Rooms</a><br>
+                    155A Chiswick High Road<br>
+                    London<br>
+                    W4 2DT</p>
+                <figure class="venueMap">
+                    <a href="https://maps.app.goo.gl/kFsZpgAxcWLWtpzs5" target="_blank" rel="noopener noreferrer">
+                        <img src="media/venue-map.webp" alt="Map showing The Greenhouse Therapy Rooms, 155A Chiswick High Road, London, W4 2DT. Opens Google Maps in a new tab." width="640" height="427" loading="lazy">
+                    </a>
+                    <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></figcaption>
+                </figure>
                 <div class="carousel">
-                    <div class="carouselTrack dropShadow" role="region" aria-label="Photos of the Greenhouse venue" tabindex="0">
-                        <img src="media/reception-1r_.webp" alt="Image of bright open room with doors and chairs, the Greenhouse." width="640" height="427" loading="lazy">
-                        <img src="media/06-the-woodland-room-4r.webp" alt="Image of bright open room with plants, the Greenhouse." width="640" height="427" loading="lazy">
-                        <img src="media/07-the-sunshine-room-5.webp" alt="Image of bright open room with sunshine, the Greenhouse." width="640" height="427" loading="lazy">
+                    <div class="carouselTrack dropShadow" role="region" aria-label="Photos of The Greenhouse Therapy Rooms" tabindex="0">
+                        <img src="media/reception-1r_.webp" alt="Image of bright open room with doors and chairs, The Greenhouse Therapy Rooms." width="640" height="427" loading="lazy">
+                        <img src="media/06-the-woodland-room-4r.webp" alt="Image of bright open room with plants, The Greenhouse Therapy Rooms." width="640" height="427" loading="lazy">
+                        <img src="media/07-the-sunshine-room-5.webp" alt="Image of bright open room with sunshine, The Greenhouse Therapy Rooms." width="640" height="427" loading="lazy">
                     </div>
                     <div class="carouselControls">
                         <button class="carouselBtn" type="button" data-dir="-1" aria-label="Previous photo">
@@ -193,6 +213,7 @@
                         </button>
                     </div>
                 </div>
+                <p>Or Online via Zoom</p>
             </div>
         </div>
     </main>
