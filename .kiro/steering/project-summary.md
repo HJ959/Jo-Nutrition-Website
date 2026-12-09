@@ -19,6 +19,7 @@ Static, multi-page marketing site for Joanna Oates (nutritional therapist and ps
 | `npm run build-dev` | Copies `src/media` and `src/favicon_io` into `dev/`, then builds with `webpack.dev.config.js` |
 | `npm run build-prod` | Builds with `webpack.prod.config.js` (content-hashed JS/CSS, minified HTML), then copies media, favicons, `robots.txt` and `sitemap.xml` into `dist/`. The copies must run after webpack, because `output.clean: true` empties `dist/` first. This is the command Netlify runs |
 | `npm run build-all` | `clean`, then prod, then dev |
+| `npm run images` | `scripts/optimise-images.js`: WebP files from `src/originals/` into `src/media/`. Outputs are committed |
 | `npm run clean` | `rm -R dist/* && rm -R dev/*`, then recreates the media folders (destructive, ask before running). It fails if `dist/` or `dev/` doesn't exist |
 
 ## Layout
@@ -29,13 +30,15 @@ Static, multi-page marketing site for Joanna Oates (nutritional therapist and ps
 │   ├── *.js                One entry per page + shared scripts.js
 │   ├── *.css               normalize.css, main.css (global), one CSS file per page
 │   ├── media/              WebP photos and venue images, accreditation logos (committed outputs)
-│   ├── originals/          Source JPG/PNG for the 6 photos. Not built or served
+│   ├── originals/          Source JPG/PNG for the photos, room images and venue map. Not built or served
 │   ├── fonts/              Open Sans WOFF2 + LICENSE.md
 │   ├── favicon_io/         Favicons, site.webmanifest
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── dev/                    Dev build output (git-ignored, created by build-dev)
 ├── dist/                   Prod build output (git-ignored, built by Netlify on deploy)
+├── scripts/                optimise-images.js, make-og-image.js, make-venue-map.js (one-offs), clean.js
+├── .kiro/specs/            Specs and tasks for reviews (ASA text rewrite rounds)
 ├── netlify.toml            Build command, publish dir, Node version
 ├── webpack.dev.config.js   Explicit per-page plugin list
 ├── webpack.prod.config.js  `pages` array drives entries and HTML plugins
@@ -52,13 +55,20 @@ Each page has `src/<name>.html`, `src/<name>.js` and `src/<name>.css` (except wh
 | `index.html` | `index` | Hero photo, intro, "Book a discovery call" footer link |
 | `about.html` | `about` | Scroll listener hides `#arrow` |
 | `eating-disorders.html` | `eatingDisorders` | JS/CSS files are `eating-disorders.*` |
-| `nutritional-therapy.html` | `nutritionalTherapy` | JS/CSS files are `nutritional-therapy.*`. Venue image slides |
-| `consultations.html` | `consultations` | Largest page (9.5 KB), venue slides, JSON-LD, scroll listener |
+| `nutritional-therapy.html` | `nutritionalTherapy` | JS/CSS files are `nutritional-therapy.*`. Location section (venue, address, map, carousel). Same markup as consultations |
+| `consultations.html` | `consultations` | Largest page, Location section, JSON-LD (Belmont Road provider address plus Greenhouse `availableChannel`), scroll listener |
 | `qualifications.html` | `qualifications` | Accreditation logos (BANT, NCFED, CNHC, Beeleaf) |
-| `podcast.html` | `podcast` | Lazy-loaded Spotify iframe (no `frameBorder`, `border: 0` in CSS), description in 5 paragraphs, "Memorable Quotes" `h2` with two `figure.quote` blocks |
+| `podcast.html` | `podcast` | Lazy-loaded Spotify iframe (no `frameBorder`, `border: 0` in CSS), description in 5 paragraphs. The "Memorable Quotes" section and `.quote` CSS were removed for ASA (2026-12-09). No `h2` |
 | `contact.html` | `contact` | Netlify form with honeypot |
 
 The chunk name (camelCase) differs from the file name (kebab-case) for two pages. The mapping lives in `webpack.prod.config.js`, where the entry path uses a ternary, and in `webpack.dev.config.js`. A new page must be added to both configs.
+
+## Location section (consultations and nutritional-therapy)
+- The markup is duplicated, not shared. An HTML comment above it says to change both pages together. Check with a diff of the two sections.
+- Order: `h2` "Location", "Consultations are conducted;", venue link (The Greenhouse Therapy Rooms, Chiswick page) and three-line address, "Or Online via Zoom", `figure.venueMap`, carousel.
+- The venue is always named "The Greenhouse Therapy Rooms" (link text, `alt`s, `aria-label`, JSON-LD).
+- The map is a static OpenStreetMap image (`src/media/venue-map.webp`, 640x427, 40 KB) made by `node scripts/make-venue-map.js` (needs network, polite one-off tile fetch). It links to Google Maps and has a visible "© OpenStreetMap contributors" caption, which must stay. Its CSS is `.venueMap` at the end of `carousel.css`, imported only by these two pages.
+- If the map is soft on 2x screens: zoom 18, 1280x854, update `width`/`height` on both pages.
 
 ## JavaScript
 - `scripts.js` (shared): hides `#loadOverlay` on `window.load`. Exports `navMenuMover` (burger toggle, sets inline `display` on `.collapsable` links) and `bigWindowMenuShower` (debounced, shows the nav above 900px).
@@ -105,6 +115,7 @@ These were noticed while mapping. None have been changed.
 10. ~~**Committed build output.**~~ Fixed 2026-11-27 (Phase 0): `dist/` and `dev/` are git-ignored, and Netlify builds `dist/`.
 11. ~~**No custom 404 page.**~~ `src/404.html` exists (built to `dist/404.html`, served by Netlify for unknown URLs).
 13. **Landmarks, headings and podcast text.** Fixed in Phase 4 (branch `phase-4-landmarks-and-content`, 4 commits). Checked by grep and build; the user checked visuals, Tab/skip link, the Spotify widget and the screen reader on 2026-11-27 and all looked good. Merge and push to `main` still pending the user's go-ahead. Lighthouse not run. Prod build after Phase 4: HTML files grew 100 to 291 bytes each, `shared.css` 5920 to 6195 bytes, `podcast.css` 446 to 540 bytes, JS unchanged.
+14. **ASA text rewrite round two** (branch `asa-text-rewrite-two`, 6 commits, not pushed, spec in `.kiro/specs/ASA-text-rewrite-two/`). Eating disorders and podcast copy reworded, quotes removed, Location section rebuilt, meta descriptions on those two pages changed (no "Specialist", no "expert insights"). Checked by grep and build only. Owner still needs to check the map pin, map legibility on a phone, caption contrast, carousel and layout on the Deploy Preview. Q8 (curly quotes) unanswered: only ‘yes’ is curly.
 12. **Typos in copy and class names**: "Joanna oates" (lowercase "o") on `index.html`, `.affilatesLogo`.
 
 ## Working agreements for future changes
@@ -113,5 +124,6 @@ These were noticed while mapping. None have been changed.
 - Keep plain HTML/CSS/vanilla JS. Ask before adding a dependency or framework.
 - Adding a page means: new `src/<name>.{html,js,css}`, an entry in `webpack.pages.js` (shared by both configs), a redirect rule in `netlify.toml`, a nav link on every page, a `sitemap.xml` entry, and a build check.
 - After changes, run `npm run build-prod` and report asset sizes. Lighthouse and a browser are not available in this environment unless confirmed otherwise.
+- Text and claims on the site are under ASA review: don't add testimonials, outcome claims or words like "specialist" or "expert" without asking.
 - Ask before running `npm run clean`, `npm audit fix --force`, or anything that deletes files.
 - Two `css-loader` configs (dev and prod) skip `/fonts/` URLs (`url.filter`). Font files are copied by the build scripts, so keep any new font URL root-relative under `/fonts/`.
