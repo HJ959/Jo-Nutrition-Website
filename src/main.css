@@ -241,7 +241,7 @@ h3 {
 }
 
 /* ========== TABLET ======= */
-@media screen and (min-width: 901px) and (max-width: 1367px) {
+@media screen and (min-width: 901px) and (max-width: 1367.98px) {
     body {
         padding-top: 15vmin;
         padding-bottom: 20vmin;
@@ -319,7 +319,7 @@ h3 {
 }
 
 /* Burger pattern: everything below the desktop breakpoint */
-@media screen and (max-width: 1367px) {
+@media screen and (max-width: 1367.98px) {
     .topnav {
         z-index: 6; /* above the fixed footer when the menu is open */
     }
