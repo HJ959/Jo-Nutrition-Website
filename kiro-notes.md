@@ -85,3 +85,7 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 - CSP decisions: none needed. Policy unchanged. `img-src data:` was not tested as unused, so it stays.
 - Open Sans preload warning on `/podcast` in Firefox is unrelated to CSP and was not investigated.
 - Policy switched to enforcing in the next commit.
+
+### CSP decision after enforcing (2026-12-09)
+- Contact form on production, Chrome: after solving the CAPTCHA, the console showed `Refused to connect` (`Fetch API cannot load https://www.google.com/recaptcha/api2/clr?k=...`), four times, from `recaptcha__en.js`. The form still submitted. Spotify player plays.
+- Decision: add `https://www.google.com/recaptcha/` to `connect-src`. Reason: reCAPTCHA's script calls this endpoint from the page, so `connect-src 'self'` blocks it. Source added is the same path already allowed in `script-src` and `frame-src`.
