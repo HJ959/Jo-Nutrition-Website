@@ -89,3 +89,9 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 ### CSP decision after enforcing (2026-12-09)
 - Contact form on production, Chrome: after solving the CAPTCHA, the console showed `Refused to connect` (`Fetch API cannot load https://www.google.com/recaptcha/api2/clr?k=...`), four times, from `recaptcha__en.js`. The form still submitted. Spotify player plays.
 - Decision: add `https://www.google.com/recaptcha/` to `connect-src`. Reason: reCAPTCHA's script calls this endpoint from the page, so `connect-src 'self'` blocks it. Source added is the same path already allowed in `script-src` and `frame-src`.
+
+### Phase 7 close-out (2026-12-09)
+- Enforcing CSP and security headers are live on production. Contact form submits and Spotify plays under the enforcing policy. The reCAPTCHA `connect-src` errors are gone after the fix.
+- `sharp` upgrade (`npm audit fix --force`) not done. It only affects local image scripts, and the owner chose to ignore it. 7 vulnerabilities remain (1 critical, 2 high, 4 moderate): `sharp`, plus `qs`, `uuid`, `websocket-driver`, `sockjs`, `webpack-dev-server` (dev server only).
+- Not confirmed: that nothing embeds the site in a frame (`frame-ancestors 'none'`).
+- Rollback if needed: revert `78ae3d3`, or rename the header back to `Content-Security-Policy-Report-Only`.
