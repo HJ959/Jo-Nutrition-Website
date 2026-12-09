@@ -22,3 +22,13 @@ export function init() {
   // Crossing the breakpoint (resize or rotate) always starts closed.
   DESKTOP.addEventListener('change', () => setOpen(false));
 }
+
+export function initScrollArrow() {
+  const arrow = document.getElementById('arrow');
+  if (!arrow) return;
+  let timer;
+  document.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { arrow.style.display = 'none'; }, 150);
+  }, { passive: true });
+}
