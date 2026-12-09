@@ -72,3 +72,8 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 - All except sharp: "fix available via `npm audit fix`".
 - Fixes applied: none yet. Pending user decision.
 - Build baseline before any fix: `npm run build-prod` exit 0.
+
+### Dependency fix (2026-12-09)
+- Ran `npm audit fix` (no `--force`). Lockfile only, `package.json` unchanged. 25 vulnerabilities reduced to 7 (1 critical, 2 high, 4 moderate).
+- Remaining: `sharp` (image scripts only), and `qs`, `uuid`, `websocket-driver`, `sockjs`, `webpack-dev-server` (dev server only). Fixes need `--force` (breaking changes), so they were left.
+- `npm run build-prod` exit 0. Total size of `dist/*.js` and `dist/*.css` is 32984 bytes before and after, with identical per-file sizes.
