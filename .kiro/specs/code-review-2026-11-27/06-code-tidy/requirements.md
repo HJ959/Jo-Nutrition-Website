@@ -43,3 +43,10 @@ Behaviour-preserving clean-ups after the earlier phases. Nothing here should cha
 - `npm run build-all` passes.
 - `grep` shows no `affilates`, no `navMenuMover` global and no `.hidden` rule.
 - Report JS and CSS sizes before and after.
+
+## Hand-off from Phase 5 (2026-12-09)
+- Menu: `scripts.js` now exports one `init()` (class toggle, `aria-expanded`, Escape, `matchMedia`). `navMenuMover`, `bigWindowMenuShower` and the per-page resize wiring are gone, so the duplicated burger and resize code (review item 7) is done. The page JS files still repeat a small `DOMContentLoaded` block.
+- CSS: there is one `.burger` rule. `.collapsable` and the old `#burger.material-symbols-outlined` rules are deleted. The Material Symbols font and Google preconnect links are removed from all pages. The compact menu breakpoint is `max-width: 1367.98px` (and the tablet block), and desktop starts at `min-width: 1368px`.
+- Arrow: the `.arrow span` animation was edited in place in `about.css`, `consultations.css` and `nutritional-therapy.css`. The three copies are not merged.
+- Venue slideshow CSS was replaced by `carousel.css` and `carousel.js`. The old `venueSlide` rules are gone.
+- Check R1.1, R1.3, R2.1 and R2.2 against the current code before planning work. They are partly or fully done.

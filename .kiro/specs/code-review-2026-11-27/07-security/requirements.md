@@ -41,3 +41,8 @@ This phase comes last because the CSP depends on the final setup: self-hosted fo
 - Console check of every page with no CSP violations.
 - Contact form submission test on the preview.
 - Audit result with date.
+
+## Hand-off from Phase 5 (2026-12-09)
+- New page `src/thank-you.html` (chunk `thankYou`, entry in `webpack.pages.js`, 301 redirect in `netlify.toml`). It is `noindex`, has no canonical and is not in `sitemap.xml`.
+- The contact form now has `action="/thank-you"`. The honeypot and `data-netlify-recaptcha` div are unchanged. Submission works on production (tested 2026-12-09).
+- Material Symbols and the Google preconnect links are gone, so no page loads third-party CSS or fonts. Review any CSP or header plan with that in mind.

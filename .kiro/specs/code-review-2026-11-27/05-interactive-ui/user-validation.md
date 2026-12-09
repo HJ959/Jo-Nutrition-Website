@@ -15,6 +15,7 @@ Record the result next to each item: pass, fail (with a note), or not done.
 
 ### User notes
 1367 exactly has the burger and the 8 spread across 1366 has just the burger and 1368 has just the 8.
+Fixed with `max-width: 1367.98px` and confirmed by the user on 2026-12-09.
 
 ## . Resize and rotate
 - [x] Open the menu at 375 px, widen past 1368 px, then shrink back. The menu starts closed.
@@ -69,8 +70,8 @@ it showed them all the photos when js disabled, but that's fine as you can just 
 - [x] With reduced motion set, the carousel buttons scroll without smooth animation.
 
 ## 12. Screen reader on the menu and carousel
-- [ ] The burger is announced as "Menu" with its expanded or collapsed state. (not done)
-- [ ] The photo strip is announced as "Photos of the Greenhouse venue". (not done)
+- [ ] The burger is announced as "Menu" with its expanded or collapsed state. (skipped by the user, 2026-12-09)
+- [ ] The photo strip is announced as "Photos of the Greenhouse venue". (skipped by the user, 2026-12-09)
 
 ## 13. Form end to end (needs a deploy preview)
 Pushing the branch to get a preview needs your confirmation.

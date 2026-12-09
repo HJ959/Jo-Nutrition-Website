@@ -2,7 +2,7 @@
 
 Implements `design.md`. Requirement references are in brackets. Tasks marked **(ask first)** need user confirmation before running. Tasks marked **(needs browser)** can't be verified in the agent's session. The user runs them with `npm run start` (http://localhost:8080, or `http://<machine-ip>:8080` on a phone).
 
-**Status: all tasks done. Merged to `main` and pushed 2026-12-09, plus one follow-up commit that closes the 1367 px breakpoint gap (`max-width: 1367.98px`). Not done: screen reader checks on the menu and carousel.**
+**Status: all tasks done. Merged to `main` and pushed 2026-12-09, plus one follow-up commit that closes the 1367 px breakpoint gap (`max-width: 1367.98px`). Menu and carousel screen reader checks skipped by the user.**
 
 Files in scope:
 - 9 HTML files: `index`, `about`, `eating-disorders`, `nutritional-therapy`, `consultations`, `qualifications`, `podcast`, `contact`, `404`.
@@ -89,7 +89,7 @@ Evidence checked in the code while writing these tasks:
   - [x] 10.1 Resize and rotate test at 375, 768, 1024, 1367, 1368 and 1400 px. Record: one nav pattern only, one row at 1368 px and up, menu closed after crossing 1368 px, open menu scrolls in landscape (667 by 375) and sits over the footer. Also record the R1.6 finding for 901 to 1367 px (did both patterns show, did the links wrap), since the design could not measure it.
   - [x] 10.2 Compare the desktop nav spacing at 1368 and 1400 px with the live site.
   - [x] 10.3 Keyboard-only walkthrough, recorded as done or not done: menu (Tab, Enter, Escape returns focus to the burger), form (focus ring, error messages), carousel (Tab to the track, arrow keys scroll, buttons work).
-  - [x] 10.4 Screen reader check, recorded as done or not done: `aria-expanded` on the burger, the carousel name, the form error messages. **If the form errors are not announced well enough, stop and ask before moving to the JS handler (design option C, R2.10).** Result: form errors pass. Menu and carousel screen reader checks not done.
+  - [x] 10.4 Screen reader check, recorded as done or not done: `aria-expanded` on the burger, the carousel name, the form error messages. **If the form errors are not announced well enough, stop and ask before moving to the JS handler (design option C, R2.10).** Result: form errors pass. Menu and carousel screen reader checks skipped by the user.
   - [x] 10.5 Swipe test on a real touch screen. Test the carousel with JS blocked (it must still scroll and swipe).
   - [x] 10.6 Test with `prefers-reduced-motion: reduce` in devtools: the arrow is static and the carousel buttons scroll without smooth animation.
   - [x] 10.7 Compare the venue section with the live site visually.
@@ -102,4 +102,4 @@ Evidence checked in the code while writing these tasks:
 - [x] 12. Merge **(ask first)**
   - [x] 12.1 Show the commit list and the size report from task 9.
   - [x] 12.2 After confirmation, merge `phase-5-interactive-ui` into `main` and push.
-  - [ ] 12.3 Tell Phase 6 that R1.1, R1.3, R2.1 and R2.2 are partly or fully done here (menu `init()`, one `.burger` rule, the arrow copies edited in place but not merged), and tell Phase 7 about the new `thank-you` page and `webpack.pages.js` entry. Phase 6 and Phase 7 notes are in this file and `user-validation.md`, not yet passed on.
+  - [x] 12.3 Tell Phase 6 that R1.1, R1.3, R2.1 and R2.2 are partly or fully done here (menu `init()`, one `.burger` rule, the arrow copies edited in place but not merged), and tell Phase 7 about the new `thank-you` page and `webpack.pages.js` entry. Notes added to the Phase 6 and 7 `requirements.md` files.
