@@ -1,0 +1,99 @@
+// One-off: makes the venue map for the Location sections (The Greenhouse Therapy Rooms,
+// 155A Chiswick High Road, London W4 2DT) by stitching OpenStreetMap tiles.
+// Run from the repo root with: node scripts/make-venue-map.js
+// Output: src/originals/venue-map.png. Then run `npm run images` to make src/media/venue-map.webp.
+// Needs network access. The map data is OpenStreetMap, so the pages must show the visible
+// credit "© OpenStreetMap contributors" (linked to https://www.openstreetmap.org/copyright).
+//
+// Coordinates (checked 2026-12-09):
+// - Google Maps place pin, from the redirect of https://maps.app.goo.gl/kFsZpgAxcWLWtpzs5: 51.4924593, -0.2555221
+// - Nominatim, "155A Chiswick High Road London W4 2DT" (matches the road only): 51.4926449, -0.2555240
+// They differ by about 20 m. The Google place pin is used.
+const fs = require('fs');
+const path = require('path');
+const sharp = require('sharp');
+
+const LAT = 51.4924593;
+const LON = -0.2555221;
+const ZOOM = 17;
+const OUT_W = 640;
+const OUT_H = 427;
+const COLS = 5;
+const ROWS = 3;
+const TILE = 256;
+const NAVY = 'rgb(78,109,179)'; // --navy in src/main.css
+const USER_AGENT = 'jo-nutrition-website one-off venue map generator (static site build, not a live service)';
+const OUT = path.join(__dirname, '..', 'src', 'originals', 'venue-map.png');
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Web Mercator: lat/lon to fractional tile coordinates.
+function toTile(lat, lon, zoom) {
+  const n = 2 ** zoom;
+  const x = ((lon + 180) / 360) * n;
+  const latRad = (lat * Math.PI) / 180;
+  const y = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+  return { x, y };
+}
+
+async function fetchTile(z, x, y) {
+  const res = await fetch(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`, {
+    headers: { 'User-Agent': USER_AGENT },
+  });
+  if (!res.ok) {
+    throw new Error(`Tile ${z}/${x}/${y} failed: HTTP ${res.status}`);
+  }
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function main() {
+  const { x, y } = toTile(LAT, LON, ZOOM);
+  const centreTileX = Math.floor(x);
+  const centreTileY = Math.floor(y);
+  const firstX = centreTileX - Math.floor(COLS / 2);
+  const firstY = centreTileY - Math.floor(ROWS / 2);
+
+  // Venue position in the stitched canvas.
+  const pinX = Math.round((x - firstX) * TILE);
+  const pinY = Math.round((y - firstY) * TILE);
+
+  const layers = [];
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const input = await fetchTile(ZOOM, firstX + col, firstY + row);
+      layers.push({ input, left: col * TILE, top: row * TILE });
+      await sleep(500);
+    }
+  }
+
+  // Pin: tip at (pinX, pinY). The SVG is 40x56 with the tip at the bottom centre.
+  const pinSvg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="56" viewBox="0 0 40 56">` +
+      `<path d="M20 54 C20 54 4 34 4 20 a16 16 0 1 1 32 0 C36 34 20 54 20 54 Z" fill="${NAVY}" stroke="#fff" stroke-width="3"/>` +
+      `<circle cx="20" cy="20" r="6" fill="#fff"/></svg>`
+  );
+  layers.push({ input: pinSvg, left: pinX - 20, top: pinY - 56 });
+
+  // Centre the crop on the point between the pin tip and the pin head, so the whole pin is in view.
+  const cropLeft = Math.min(Math.max(pinX - Math.round(OUT_W / 2), 0), COLS * TILE - OUT_W);
+  const cropTop = Math.min(Math.max(pinY - 28 - Math.round(OUT_H / 2), 0), ROWS * TILE - OUT_H);
+
+  const stitched = await sharp({
+    create: { width: COLS * TILE, height: ROWS * TILE, channels: 3, background: '#ffffff' },
+  })
+    .composite(layers)
+    .png()
+    .toBuffer();
+
+  const info = await sharp(stitched)
+    .extract({ left: cropLeft, top: cropTop, width: OUT_W, height: OUT_H })
+    .png()
+    .toFile(OUT);
+  console.log(info.width + 'x' + info.height, info.size, 'bytes ->', path.relative(process.cwd(), OUT));
+  console.log('Pin at', pinX - cropLeft, pinY - cropTop, 'in the cropped image');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

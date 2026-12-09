@@ -19,6 +19,7 @@ const jobs = [
   ['reception-1r_.png', 'reception-1r_', 640],
   ['06-the-woodland-room-4r.png', '06-the-woodland-room-4r', 640],
   ['07-the sunshine-room-5.png', '07-the-sunshine-room-5', 640],
+  ['venue-map.png', 'venue-map', 640],
 ];
 
 async function main() {
