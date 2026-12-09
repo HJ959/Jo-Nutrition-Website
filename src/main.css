@@ -75,7 +75,6 @@ body {
 
 /* Style the links inside the navigation bar */
 .topnav a {
-    float: left;
     color: var(--black);
     text-align: center;
     padding: 14px 16px;
@@ -225,7 +224,6 @@ h3 {
     }
 
     .topnav a {
-        float: none;
         text-align: left;
     }
 
@@ -248,7 +246,6 @@ h3 {
     }
 
     .topnav a {
-        float: none;
         text-align: left;
     }
 
