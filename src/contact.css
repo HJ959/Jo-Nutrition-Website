@@ -106,3 +106,8 @@ form {
 .formActions {
     text-align: center;
 }
+
+/* No fixed footer on this page: its only link points here, and it covered the reCAPTCHA at tablet width. */
+body.contactPage {
+    padding-bottom: 2rem;
+}

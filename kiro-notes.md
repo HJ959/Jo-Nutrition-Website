@@ -89,3 +89,7 @@ Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
 ### CSP decision after enforcing (2026-12-09)
 - Contact form on production, Chrome: after solving the CAPTCHA, the console showed `Refused to connect` (`Fetch API cannot load https://www.google.com/recaptcha/api2/clr?k=...`), four times, from `recaptcha__en.js`. The form still submitted. Spotify player plays.
 - Decision: add `https://www.google.com/recaptcha/` to `connect-src`. Reason: reCAPTCHA's script calls this endpoint from the page, so `connect-src 'self'` blocks it. Source added is the same path already allowed in `script-src` and `frame-src`.
+
+### Contact page footer (2026-12-09)
+- Reported: at about 1130px width the reCAPTCHA could not be clicked until the page was scrolled. Likely cause (not reproduced, no browser available): the fixed footer (`main.css`, `z-index: 5`) covers the CAPTCHA.
+- Change: removed the footer from `contact.html` (its only link pointed to `/contact`) and set `body.contactPage` bottom padding to 2rem. Needs a check at 1130px on the deploy preview.
