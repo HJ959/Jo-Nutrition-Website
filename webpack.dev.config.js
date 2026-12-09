@@ -14,7 +14,7 @@ module.exports = {
   devServer: {
     static: path.resolve(__dirname, 'dev'),
     hot: true,
-    host: '0.0.0.0',
+    host: process.env.HOST || 'localhost',
     port: 8080,
     open: true,
     watchFiles: ['src/**/*.html'],
