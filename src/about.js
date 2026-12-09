@@ -4,6 +4,7 @@ import './normalize.css'
 import './main.css'
 // specific css for about page
 import './about.css'
+import './arrow.css'
 // import some useful UX scripts
 import { init } from './scripts';
 

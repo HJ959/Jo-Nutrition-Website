@@ -201,10 +201,6 @@ ul li::before {
     /* Also needed for space (tweak if needed) */
 }
 
-.arrow {
-    pointer-events: none;
-}
-
 
 h1,
 h2,
