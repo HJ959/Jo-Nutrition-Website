@@ -49,3 +49,26 @@
 - `webpack.prod.config.js`
 - `.babelrc`
 - `package.json`
+
+## Security audit (2026-12-09)
+
+Phase 7. Nothing here ships to visitors: every package is in `devDependencies`.
+
+### Secrets scan
+- `git grep` for key patterns (AWS, Google, Stripe, GitHub, Slack, private keys, `api_key|secret|token|password` assignments), excluding `package-lock.json`: no matches.
+- `git ls-files | grep -i -E '\.env|\.pem$|id_rsa'`: no matches.
+- `git log --all -S'SITE_RECAPTCHA' --oneline`: no matches.
+- Result: no secrets found.
+
+### External links
+`grep -c 'target="_blank"'` and `grep -c 'rel="noopener noreferrer"'` per file match: consultations 3/3, eating-disorders 1/1, nutritional-therapy 3/3, qualifications 6/6, all other pages 0/0. Anchors in `eating-disorders.html:75` and `qualifications.html:73-98` were read and each has its own `rel`. No edits needed.
+
+### Dependency audit
+- Local Node: v27.0.0-alpha.0.2.0. `netlify.toml` uses `NODE_VERSION = "26"`. The audit ran on a different Node major from the build.
+- `npm ci && npm audit`: **25 vulnerabilities (1 low, 6 moderate, 14 high, 4 critical)**. Earlier note of "0 vulnerabilities" (2026-05-16) is out of date. Full output: `/tmp/phase7-audit.txt` (not in repo).
+- Dev-server only (`npm start`, not run on Netlify): body-parser, compression, follow-redirects, http-proxy-middleware, launch-editor, node-forge, proxy-addr, qs, shell-quote, sockjs/uuid, webpack-dev-middleware, webpack-dev-server, websocket-driver, ws.
+- Build-time (run on Netlify and locally): @babel/core (moderate/low), baseline-browser-mapping (moderate), browserslist (high), cross-spawn (critical, Windows only), fast-uri (high), nanoid (high), postcss (high), source-map-js (high), terser (moderate).
+- Image script only (`npm run images`, run locally): sharp (high). Fix is `npm audit fix --force`, which installs sharp 0.35.6, a breaking change.
+- All except sharp: "fix available via `npm audit fix`".
+- Fixes applied: none yet. Pending user decision.
+- Build baseline before any fix: `npm run build-prod` exit 0.
