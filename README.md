@@ -54,6 +54,7 @@ To test on a phone on the same network, bind to all interfaces and open `http://
 4. Add a nav link on every page.
 5. Add an entry in `src/sitemap.xml`.
 6. Run `npm run build-prod`.
+7. Open the page on the deploy preview with the dev tools console open and check for CSP violations.
 
 # Project notes
 - `kiro-notes.md` is a log of earlier changes.
