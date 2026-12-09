@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "clean": "rm -R dist/* && rm -R dev/* && mkdirp -p dist/media && mkdirp -p dev/media",
+    "clean": "node scripts/clean.js",
     "images": "node scripts/optimise-images.js",
     "env": "env",
     "start": "npm run build-dev && webpack serve --config webpack.dev.config.js",
