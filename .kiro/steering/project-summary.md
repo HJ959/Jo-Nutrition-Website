@@ -55,8 +55,8 @@ Each page has `src/<name>.html`, `src/<name>.js` and `src/<name>.css` (except wh
 | `index.html` | `index` | Hero photo, intro, "Book a discovery call" footer link |
 | `about.html` | `about` | Scroll listener hides `#arrow` |
 | `eating-disorders.html` | `eatingDisorders` | JS/CSS files are `eating-disorders.*` |
-| `nutritional-therapy.html` | `nutritionalTherapy` | JS/CSS files are `nutritional-therapy.*`. Location section (venue, address, map, carousel). Same markup as consultations |
-| `consultations.html` | `consultations` | Largest page, Location section, JSON-LD (Belmont Road provider address plus Greenhouse `availableChannel`), scroll listener |
+| `nutritional-therapy.html` | `nutritionalTherapy` | JS/CSS files are `nutritional-therapy.*`. Location section (two sites, each with map and carousel). Same markup as consultations |
+| `consultations.html` | `consultations` | Largest page, Location section, JSON-LD (Belmont Road address plus `availableChannel` with two Greenhouse Places), scroll listener |
 | `qualifications.html` | `qualifications` | Accreditation logos (BANT, NCFED, CNHC, Beeleaf) |
 | `podcast.html` | `podcast` | Lazy-loaded Spotify iframe (no `frameBorder`, `border: 0` in CSS), description in 5 paragraphs. The "Memorable Quotes" section and `.quote` CSS were removed for ASA (2026-12-09). No `h2` |
 | `contact.html` | `contact` | Netlify form with honeypot |
@@ -65,9 +65,11 @@ The chunk name (camelCase) differs from the file name (kebab-case) for two pages
 
 ## Location section (consultations and nutritional-therapy)
 - The markup is duplicated, not shared. An HTML comment above it says to change both pages together. Check with a diff of the two sections.
-- Order: `h2` "Location", "Consultations are conducted;", venue link (The Greenhouse Therapy Rooms, Chiswick page) and three-line address, "Or Online via Zoom", `figure.venueMap`, carousel.
-- The venue is always named "The Greenhouse Therapy Rooms" (link text, `alt`s, `aria-label`, JSON-LD).
-- The map is a static OpenStreetMap image (`src/media/venue-map.webp`, 640x427, 40 KB) made by `node scripts/make-venue-map.js` (needs network, polite one-off tile fetch). It links to Google Maps and has a visible "© OpenStreetMap contributors" caption, which must stay. Its CSS is `.venueMap` at the end of `carousel.css`, imported only by these two pages.
+- Order: `h2` "Location", one sentence naming Chiswick, Richmond and Zoom, a Contact page link (new tab), then one `div.locationSite` per site (Chiswick first). Each has `h3`, a travel note ("Near Turnham Green tube station", "Five minutes' walk from Richmond station", from the Greenhouse Contact page), `figure.venueMap`, and a three-photo carousel. No street address or postcode is shown on the page.
+- The venue is always named "The Greenhouse Therapy Rooms" (`alt`s, `aria-label`, JSON-LD).
+- Each map is a static OpenStreetMap image (640x427): `venue-map-chiswick.webp` (31.8 KB) and `venue-map-richmond.webp` (63.9 KB), made by `node scripts/make-venue-map.js` (needs network, polite one-off tile fetch; coordinates and their sources are in the script header). Each links to a Google Maps search URL (place name and address in the `href` only) and has a visible "© OpenStreetMap contributors" caption, which must stay. CSS is `.venueMap` and `.locationSite` at the end of `carousel.css`, imported only by these two pages. `initCarousels()` handles both carousels.
+- Richmond photos come from the Greenhouse's Richmond page (credited there to a photographer, no credit shown on our page). Two are 600 px wide, so they are not upscaled and use `width="600" height="400"`. If the Greenhouse objects, delete the Richmond `div.carousel` and its three images on both pages.
+- JSON-LD in `consultations.html`: `serviceLocation` is an array of two Places (name, `url`, `addressLocality` only).
 - If the map is soft on 2x screens: zoom 18, 1280x854, update `width`/`height` on both pages.
 
 ## JavaScript
@@ -116,6 +118,7 @@ These were noticed while mapping. None have been changed.
 11. ~~**No custom 404 page.**~~ `src/404.html` exists (built to `dist/404.html`, served by Netlify for unknown URLs).
 13. **Landmarks, headings and podcast text.** Fixed in Phase 4 (branch `phase-4-landmarks-and-content`, 4 commits). Checked by grep and build; the user checked visuals, Tab/skip link, the Spotify widget and the screen reader on 2026-11-27 and all looked good. Merge and push to `main` still pending the user's go-ahead. Lighthouse not run. Prod build after Phase 4: HTML files grew 100 to 291 bytes each, `shared.css` 5920 to 6195 bytes, `podcast.css` 446 to 540 bytes, JS unchanged.
 14. **ASA text rewrite round two** (branch `asa-text-rewrite-two`, 6 commits, not pushed, spec in `.kiro/specs/ASA-text-rewrite-two/`). Eating disorders and podcast copy reworded, quotes removed, Location section rebuilt, meta descriptions on those two pages changed (no "Specialist", no "expert insights"). Checked by grep and build only. Owner still needs to check the map pin, map legibility on a phone, caption contrast, carousel and layout on the Deploy Preview. Q8 (curly quotes) unanswered: only ‘yes’ is curly.
+15. **Two-site Location section** (branch `tweak-to-location-section`, 4 commits plus docs, not pushed, spec in `.kiro/specs/tweak-to-location-section/`). Chiswick (86A Chiswick High Road) and Richmond (36 Paradise Road) blocks, two maps, three Richmond photos, JSON-LD with two Places. Checked by build, grep, JSON parse, section diff and link fetches (all 200; a 200 does not prove the Google listing is right). Not verified: 320 px layout, map legibility, keyboard use, CSP console, Schema.org validator, Lighthouse. The old `venue-map.webp` and its script job are still in place pending the owner's go-ahead.
 12. **Typos in copy and class names**: "Joanna oates" (lowercase "o") on `index.html`, `.affilatesLogo`.
 
 ## Working agreements for future changes
