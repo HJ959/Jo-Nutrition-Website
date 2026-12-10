@@ -1,20 +1,21 @@
-// One-off: makes the venue map for the Location sections (The Greenhouse Therapy Rooms,
-// 155A Chiswick High Road, London W4 2DT) by stitching OpenStreetMap tiles.
+// One-off: makes the venue maps for the Location sections (The Greenhouse Therapy Rooms,
+// 86A Chiswick High Road, London, and 36 Paradise Road, Richmond) by stitching OpenStreetMap tiles.
 // Run from the repo root with: node scripts/make-venue-map.js
-// Output: src/originals/venue-map.png. Then run `npm run images` to make src/media/venue-map.webp.
+// Output: src/originals/venue-map-chiswick.png and venue-map-richmond.png. Then run `npm run images`
+// to make src/media/venue-map-chiswick.webp and venue-map-richmond.webp.
 // Needs network access. The map data is OpenStreetMap, so the pages must show the visible
 // credit "© OpenStreetMap contributors" (linked to https://www.openstreetmap.org/copyright).
 //
-// Coordinates (checked 2026-12-09):
-// - Google Maps place pin, from the redirect of https://maps.app.goo.gl/kFsZpgAxcWLWtpzs5: 51.4924593, -0.2555221
-// - Nominatim, "155A Chiswick High Road London W4 2DT" (matches the road only): 51.4926449, -0.2555240
-// They differ by about 20 m. The Google place pin is used.
+// Coordinates (checked 2026-12-10). The Google Maps place pin is used for each site:
+// - Chiswick, 86A Chiswick High Road. Google Maps pin (given by Henry): 51°29'35.1"N 0°15'01.7"W = 51.4930833, -0.2504722.
+//   OpenStreetMap node "Fletchers" (the shop below the rooms): 51.4931159, -0.2504935. About 4 m apart.
+//   Nominatim returns the road only for this address.
+// - Richmond, 36 Paradise Road. Google Maps pin (given by Henry): 51.4604159, -0.3013633.
+//   Nominatim, "36 Paradise Road Richmond TW9 1SE" (building): 51.4604492, -0.3014484. About 6 m apart.
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const LAT = 51.4924593;
-const LON = -0.2555221;
 const ZOOM = 17;
 const OUT_W = 640;
 const OUT_H = 427;
@@ -23,7 +24,11 @@ const ROWS = 3;
 const TILE = 256;
 const NAVY = 'rgb(78,109,179)'; // --navy in src/main.css
 const USER_AGENT = 'jo-nutrition-website one-off venue map generator (static site build, not a live service)';
-const OUT = path.join(__dirname, '..', 'src', 'originals', 'venue-map.png');
+const OUT_DIR = path.join(__dirname, '..', 'src', 'originals');
+const SITES = [
+  { name: 'chiswick', lat: 51.4930833, lon: -0.2504722, out: 'venue-map-chiswick.png' },
+  { name: 'richmond', lat: 51.4604159, lon: -0.3013633, out: 'venue-map-richmond.png' },
+];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -46,8 +51,9 @@ async function fetchTile(z, x, y) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-async function main() {
-  const { x, y } = toTile(LAT, LON, ZOOM);
+async function makeMap(site) {
+  const OUT = path.join(OUT_DIR, site.out);
+  const { x, y } = toTile(site.lat, site.lon, ZOOM);
   const centreTileX = Math.floor(x);
   const centreTileY = Math.floor(y);
   const firstX = centreTileX - Math.floor(COLS / 2);
@@ -91,6 +97,12 @@ async function main() {
     .toFile(OUT);
   console.log(info.width + 'x' + info.height, info.size, 'bytes ->', path.relative(process.cwd(), OUT));
   console.log('Pin at', pinX - cropLeft, pinY - cropTop, 'in the cropped image');
+}
+
+async function main() {
+  for (const site of SITES) {
+    await makeMap(site);
+  }
 }
 
 main().catch((err) => {
