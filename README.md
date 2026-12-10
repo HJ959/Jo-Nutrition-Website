@@ -45,7 +45,7 @@ To test on a phone on the same network, bind to all interfaces and open `http://
 2. Add a job to the list in `scripts/optimise-images.js`.
 3. Run `npm run images`. It writes WebP files to `src/media/`.
 4. Commit the WebP output. Netlify does not run this step.
-5. The venue map is regenerated with `node scripts/make-venue-map.js` (needs network access), then `npm run images`.
+5. The two venue maps (Chiswick and Richmond, `venue-map-chiswick` and `venue-map-richmond`) are regenerated with `node scripts/make-venue-map.js` (needs network access), then `npm run images`.
 
 # Adding a page
 1. Create `src/<name>.html`, `src/<name>.js` and `src/<name>.css`.
@@ -57,8 +57,7 @@ To test on a phone on the same network, bind to all interfaces and open `http://
 7. Open the page on the deploy preview with the dev tools console open and check for CSP violations.
 
 # Project notes
-- `kiro-notes.md` is a log of earlier changes.
-- `.kiro/steering/` holds project notes for the Kiro assistant.
+- `.kiro/steering/` holds project notes for the Kiro assistant, including the 2026-12-09 security audit and CSP decisions.
 - `.kiro/specs/` holds the specs for the 2026-11-27 code review.
 
 # Scripts

@@ -92,3 +92,8 @@
 .venueMap figcaption {
     margin-top: 0.5rem;
 }
+
+/* One block per Greenhouse site in the Location sections */
+.locationSite {
+    margin-top: 2rem;
+}
