@@ -22,6 +22,9 @@ const jobs = [
   ['venue-map.png', 'venue-map', 640],
   ['venue-map-chiswick.png', 'venue-map-chiswick', 640],
   ['venue-map-richmond.png', 'venue-map-richmond', 640],
+  ['richmond-reception.jpg', 'richmond-reception', 640],
+  ['richmond-room.jpg', 'richmond-room', 640],
+  ['richmond-coffee.jpg', 'richmond-coffee', 640],
 ];
 
 async function main() {
