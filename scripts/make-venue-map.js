@@ -3,7 +3,7 @@
 // Run from the repo root with: node scripts/make-venue-map.js
 // Output: src/originals/venue-map-chiswick.png and venue-map-richmond.png. Then run `npm run images`
 // to make src/media/venue-map-chiswick.webp and venue-map-richmond.webp.
-// Needs network access. The map data is OpenStreetMap, so the pages must show the visible
+// The tiles are tinted to the site's navy (see makeMap). Needs network access. The map data is OpenStreetMap, so the pages must show the visible
 // credit "© OpenStreetMap contributors" (linked to https://www.openstreetmap.org/copyright).
 //
 // Coordinates (checked 2026-12-10). The Google Maps place pin is used for each site:
@@ -78,16 +78,33 @@ async function makeMap(site) {
       `<path d="M20 54 C20 54 4 34 4 20 a16 16 0 1 1 32 0 C36 34 20 54 20 54 Z" fill="${NAVY}" stroke="#fff" stroke-width="3"/>` +
       `<circle cx="20" cy="20" r="6" fill="#fff"/></svg>`
   );
-  layers.push({ input: pinSvg, left: pinX - 20, top: pinY - 56 });
 
   // Centre the crop on the point between the pin tip and the pin head, so the whole pin is in view.
   const cropLeft = Math.min(Math.max(pinX - Math.round(OUT_W / 2), 0), COLS * TILE - OUT_W);
   const cropTop = Math.min(Math.max(pinY - 28 - Math.round(OUT_H / 2), 0), ROWS * TILE - OUT_H);
 
-  const stitched = await sharp({
+  const tiles = await sharp({
     create: { width: COLS * TILE, height: ROWS * TILE, channels: 3, background: '#ffffff' },
   })
     .composite(layers)
+    .png()
+    .toBuffer();
+
+  // Tint the tiles to the site's navy before the pin is added, so the pin keeps its full colour.
+  // Saturation 0.2, then a navy soft-light overlay (chosen by eye on 2026-12-10).
+  const tinted = await sharp(tiles)
+    .modulate({ saturation: 0.2 })
+    .composite([
+      {
+        input: { create: { width: COLS * TILE, height: ROWS * TILE, channels: 3, background: NAVY } },
+        blend: 'soft-light',
+      },
+    ])
+    .png()
+    .toBuffer();
+
+  const stitched = await sharp(tinted)
+    .composite([{ input: pinSvg, left: pinX - 20, top: pinY - 56 }])
     .png()
     .toBuffer();
 
