@@ -57,8 +57,7 @@ To test on a phone on the same network, bind to all interfaces and open `http://
 7. Open the page on the deploy preview with the dev tools console open and check for CSP violations.
 
 # Project notes
-- `kiro-notes.md` is a log of earlier changes.
-- `.kiro/steering/` holds project notes for the Kiro assistant.
+- `.kiro/steering/` holds project notes for the Kiro assistant, including the 2026-12-09 security audit and CSP decisions.
 - `.kiro/specs/` holds the specs for the 2026-11-27 code review.
 
 # Scripts
